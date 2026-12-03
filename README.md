@@ -1,4 +1,4 @@
-# Keith Adorna, portfolio (variation 3)
+# Keith Adorna, portfolio
 
 A third take on Keith Adorna's one-page portfolio. It sits on a quiet drafting sheet: a faint grid inside a rounded frame, one teal accent and Figtree type. Plain HTML, CSS and JavaScript: no build step, no framework.
 
