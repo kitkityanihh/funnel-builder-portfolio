@@ -250,21 +250,6 @@
     a.addEventListener('focus', () => show(a));
   });
 
-  /* full landing pages: each page slides up inside its window while the window crosses the screen */
-  const wins = [...document.querySelectorAll('.pages__win')];
-  jobs.push(() => {
-    const vh = innerHeight;
-    for (const w of wins) {
-      if (reduce.matches) { w.style.removeProperty('--y'); continue; }
-      const r = w.getBoundingClientRect();
-      if (r.bottom < -80 || r.top > vh + 80) continue;
-      const travel = w.firstElementChild.offsetHeight - w.clientHeight;
-      if (travel <= 0) continue;
-      const t = clamp((vh - r.top) / (vh + r.height));
-      w.style.setProperty('--y', `${(-travel * t).toFixed(1)}px`);
-    }
-  });
-
   /* the viewer: a page opens full length in a dialog; without scripting the link opens the image itself */
   const viewer = document.getElementById('viewer');
   const vImg = new Image();
