@@ -250,6 +250,20 @@
     a.addEventListener('focus', () => show(a));
   });
 
+  /* the pages list: six show first, the button opens or closes the rest */
+  const pagesList = document.getElementById('pages-list');
+  const pagesMore = document.querySelector('.pages__more');
+  if (pagesList && pagesMore) {
+    const extra = pagesList.querySelectorAll('.pages__item--more').length;
+    pagesMore.hidden = false;
+    pagesMore.addEventListener('click', () => {
+      const open = pagesList.classList.toggle('is-open');
+      pagesMore.setAttribute('aria-expanded', String(open));
+      pagesMore.textContent = open ? 'Show fewer pages' : `Show ${extra} more pages`;
+      if (!open) pagesList.closest('section').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
+    });
+  }
+
   /* the viewer: a page opens full length in a dialog; without scripting the link opens the image itself */
   const viewer = document.getElementById('viewer');
   const vImg = new Image();

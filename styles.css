@@ -2,7 +2,7 @@
  * paper: oklch(97.8% 0.002 250) with a fixed 8px drafting grid · accent: oklch(70% 0.13 178), only in link tails and the play button · display: Figtree 400 · body: Figtree 300/400 · outlier: Newsreader italic for the closing run · hero: the head and one line on the left, eight Behance covers riding a dotted wheel on the right that turns with the scroll · nav: a bar inside a rounded frame with counts · footer: a quiet sign-off line · imagery: the user's own work (Behance covers), his portrait drawn in dithered dots, a client's video · signature: the wheel of covers, the outgoing one breaking into halftone dots as the next one sharpens
  * axes: light/geometric-sans/chromatic-teal · posture: restrained · contrast: pass · fold: pass · motion: by request (the user asked for a page like a reference site with scroll-pinned motion; no pause controls by the owner's request; every piece is still under reduced motion and the content reads with scripting off) · reference: the owner's chosen site for layout and motion only, all copy and pictures are Keith's · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, a light grey sheet with thin type is the look the owner asked for, so the page earns its character from Keith's own work on the wheel, his dithered portrait and Chris Duncan's video rather than from colour */
-/* Hallmark · finish-review: subagent, verdict fix · 7 findings, 7 resolved (portrait re-dithered on a cleared background with ink-only dots, services deck un-boxed with a full-size head, Persona cover re-cropped, video card sized to the screen, repeated copy cut, tools set as plain text, career columns 4 to 8) · sweep: 0 FAIL, 3 WARN dismissed (58 screen: two scan lists, service names and the six-team table; 58 page at 498 words: the owner added 13 full landing pages, each carrying only a short label; F15: the 1440 is base.css .container, which the page never uses) */
+/* Hallmark · finish-review: subagent, verdict fix · 7 findings, 7 resolved (portrait re-dithered on a cleared background with ink-only dots, services deck un-boxed with a full-size head, Persona cover re-cropped, video card sized to the screen, repeated copy cut, tools set as plain text, career columns 4 to 8) · sweep: 0 FAIL, 4 WARN dismissed (58 screen: two scan lists, service names and the six-team table; 58 page at 498 words: the owner added 13 full landing pages, each carrying only a short label; F15: the 1440 is base.css .container, which the page never uses; F20: six pages show by default in two full rows, the orphan only appears after the owner opens all 13) */
 /* Hallmark · waive 83 · every picture is Keith's own work or his client's own video · a designer's portfolio is the gallery the visitor came to see */
 /* Hallmark · waive 2b · two tokens only (ink and rule, or a 4px ink dot pattern), hard stops, no hue ramp, ink on paper passes 40 and 41 · the dotted "20" is the drafting-sheet dot and the closing line fills with ink as it is read, the reference's scroll-fill the owner asked for */
 @import url("./tokens.css");
@@ -192,6 +192,11 @@ section { position: relative; }
 .pages__link:hover .pages__win { transform: translateY(-4px); }
 .pages__link:active .pages__win { transform: translateY(0) scale(0.99); }
 .pages__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; }
+/* six pages show first; the button opens the rest (without scripting all of them show) */
+.js .pages__list:not(.is-open) .pages__item--more { display: none; }
+.pages__foot { display: flex; justify-content: center; margin: calc(var(--space-3xl) + var(--space-xl)) 0 0; }
+.pages__more { font: inherit; font-size: var(--text-sm); }
+.pages__more:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* the full-page viewer */
 .viewer { width: min(1120px, calc(100% - 2 * var(--inset))); height: calc(100dvh - 2 * var(--inset)); max-width: none; max-height: none; padding: 0; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-frame); background: var(--color-paper-2); color: var(--color-ink); overflow: hidden; }
@@ -292,6 +297,7 @@ section { position: relative; }
   .svc { flex-basis: 78%; }
   .pages { padding-bottom: var(--section-gap-s); }
   .pages__list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: var(--space-sm); }
+  .pages__foot { margin-top: var(--space-xl); }
   .pages__item, .pages__item:nth-child(even) { translate: none; scroll-snap-align: start; }
   .viewer { width: 100%; height: 100dvh; border-radius: 0; border: 0; }
   .viewer__bar { padding-left: var(--space-md); }
