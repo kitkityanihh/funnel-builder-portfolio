@@ -2,7 +2,7 @@
  * paper: oklch(97.8% 0.002 250) with a fixed 8px drafting grid · accent: oklch(70% 0.13 178), only in link tails and the play button · display: Figtree 400 · body: Figtree 300/400 · outlier: Newsreader italic for the closing run · hero: the head and one line on the left, eight Behance covers riding a dotted wheel on the right that turns with the scroll · nav: a bar inside a rounded frame with counts · footer: a quiet sign-off line · imagery: the user's own work (Behance covers), his portrait drawn in dithered dots, a client's video · signature: the wheel of covers, the outgoing one breaking into halftone dots as the next one sharpens
  * axes: light/geometric-sans/chromatic-teal · posture: restrained · contrast: pass · fold: pass · motion: by request (the user asked for a page like a reference site with scroll-pinned motion; no pause controls by the owner's request; every piece is still under reduced motion and the content reads with scripting off) · reference: the owner's chosen site for layout and motion only, all copy and pictures are Keith's · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, a light grey sheet with thin type is the look the owner asked for, so the page earns its character from Keith's own work on the wheel, his dithered portrait and Chris Duncan's video rather than from colour */
-/* Hallmark · finish-review: subagent, verdict fix · 7 findings, 7 resolved (portrait re-dithered on a cleared background with ink-only dots, services deck un-boxed with a full-size head, Persona cover re-cropped, video card sized to the screen, repeated copy cut, tools set as plain text, career columns 4 to 8) · sweep: 0 FAIL, 4 WARN dismissed (58 screen: two scan lists, service names and the six-team table; 58 page at 493 words: the owner added 12 full landing pages, each carrying only a short label; F15: the 1440 is base.css .container, which the page never uses; F20: the lint reads the lowered middle column as extra rows, the six pages shown fill two full rows of three) */
+/* Hallmark · finish-review: subagent, verdict fix · 7 findings, 7 resolved (portrait re-dithered on a cleared background with ink-only dots, services deck un-boxed with a full-size head, Persona cover re-cropped, video card sized to the screen, repeated copy cut, tools set as plain text, career columns 4 to 8) · sweep: 0 FAIL, 6 WARN dismissed (58 screen: two scan lists, service names and the six-team table; 58 page at 539 words: the owner added 12 full landing pages and 7 graphics, each carrying only a short label; F15: the 1440 is base.css .container, which the page never uses; F20: the lint reads the lowered middle column as extra rows, the six pages shown fill two full rows of three; 59 ten sections on index.html: the owner asked for a graphics preview there, the rest live on graphics.html; 77 three sections on graphics.html: a gallery subpage with one job, show the graphics) */
 /* Hallmark · waive 83 · every picture is Keith's own work or his client's own video · a designer's portfolio is the gallery the visitor came to see */
 /* Hallmark · waive 2b · two tokens only (ink and rule, or a 4px ink dot pattern), hard stops, no hue ramp, ink on paper passes 40 and 41 · the dotted "20" is the drafting-sheet dot and the closing line fills with ink as it is read, the reference's scroll-fill the owner asked for */
 @import url("./tokens.css");
@@ -210,7 +210,33 @@ section { position: relative; }
 .viewer__btn:focus-visible, .viewer__scroll:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .viewer__scroll { overflow-y: auto; overscroll-behavior: contain; }
 .viewer__scroll img { display: block; width: 100%; height: auto; }
+/* a graphic fits the dialog whole instead of scrolling */
+.viewer--fit .viewer__scroll { position: relative; overflow: hidden; background: var(--color-paper-3); }
+.viewer--fit .viewer__scroll img { position: absolute; inset: var(--space-lg); margin: auto; width: auto; height: auto; max-width: calc(100% - 2 * var(--space-lg)); max-height: calc(100% - 2 * var(--space-lg)); border-radius: calc(var(--radius-card) / 2); }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+/* graphic design: a masonry of whole graphics, each at its own shape */
+.gfx { padding: var(--section-gap-s) var(--edge); max-width: var(--wide); margin-inline: auto; }
+.gfx__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
+.gfx__list { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: var(--space-xl); }
+.gfx__item { break-inside: avoid; margin-bottom: var(--space-2xl); }
+.gfx__item[hidden] { display: none; }
+.gfx__link { display: grid; color: inherit; text-decoration: none; border-radius: var(--radius-card); }
+.gfx__pic { display: block; overflow: hidden; border-radius: var(--radius-card); background: var(--color-paper-3); box-shadow: var(--shadow-card); transition: transform var(--dur-short) var(--ease-out); }
+.gfx__pic img { display: block; width: 100%; height: auto; }
+.gfx__title { margin-top: var(--space-md); font-size: var(--text-lg); }
+.gfx__tag { font-size: var(--text-sm); color: var(--color-muted); }
+.gfx__link:hover .gfx__pic { transform: translateY(-4px); }
+.gfx__link:active .gfx__pic { transform: translateY(0) scale(0.99); }
+.gfx__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; }
+.gfx__all { margin-top: var(--space-lg); }
+
+/* the graphic design page: its own opening, then the full set */
+.sub { padding: calc(var(--top-h) + var(--inset) + var(--space-3xl)) var(--edge) var(--space-2xl); max-width: var(--wide); margin-inline: auto; }
+.sub h1 { font-size: var(--text-hero); max-width: 12ch; line-height: 1.02; letter-spacing: -0.035em; }
+.sub__lead { margin-top: var(--space-lg); max-width: 46ch; font-size: var(--text-lg); color: var(--color-ink-2); }
+.sub__links { display: flex; flex-wrap: wrap; gap: var(--space-xl); margin-top: var(--space-xl); }
+.gfx--all { padding-top: var(--space-3xl); }
 
 /* a client's own words, on video */
 .voice { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3xl); align-items: center; padding: var(--section-gap-s) var(--edge); max-width: calc(var(--wide) - 240px); margin-inline: auto; }
@@ -249,7 +275,7 @@ section { position: relative; }
   .close__track { animation: none; }
   .go::after, .list__title, .filters__btn, .voice__play { transition: none; }
   .preview__card.is-swap img { animation: none; }
-  .pages__win { transition: none; }
+  .pages__win, .gfx__pic { transition: none; }
   .viewer[open] { animation: none; }
 }
 
@@ -278,6 +304,7 @@ section { position: relative; }
   .pages__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pages__item:nth-child(3n + 2) { translate: none; }
   .pages__item:nth-child(even) { translate: 0 var(--space-2xl); }
+  .gfx__list { columns: 2; }
 }
 
 @media (max-width: 40rem) {
@@ -299,6 +326,10 @@ section { position: relative; }
   .pages__list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: var(--space-sm); }
   .pages__foot { margin-top: var(--space-xl); }
   .pages__item, .pages__item:nth-child(even) { translate: none; scroll-snap-align: start; }
+  .gfx__list { columns: 2; column-gap: var(--space-md); }
+  .gfx__item { margin-bottom: var(--space-xl); }
+  .gfx__title { font-size: var(--text-md); }
+  .viewer--fit .viewer__scroll img { inset: var(--space-sm); max-width: calc(100% - 2 * var(--space-sm)); max-height: calc(100% - 2 * var(--space-sm)); }
   .viewer { width: 100%; height: 100dvh; border-radius: 0; border: 0; }
   .viewer__bar { padding-left: var(--space-md); }
   .viewer__title { font-size: var(--text-md); }

@@ -264,34 +264,6 @@
     });
   }
 
-  /* the viewer: a page opens full length in a dialog; without scripting the link opens the image itself */
-  const viewer = document.getElementById('viewer');
-  const vImg = new Image();
-  vImg.decoding = 'async';
-  const vTitle = document.getElementById('viewer-title');
-  const vOpen = document.getElementById('viewer-open');
-  const vScroll = viewer.querySelector('.viewer__scroll');
-  let opener = null;
-  if (typeof viewer.showModal === 'function') {
-    document.querySelectorAll('.pages__link').forEach((a) => {
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        opener = a;
-        vTitle.textContent = a.dataset.title;
-        vImg.alt = `${a.dataset.title}, the full page`;
-        vImg.src = a.getAttribute('href');
-        if (!vImg.isConnected) vScroll.append(vImg);
-        vOpen.href = a.getAttribute('href');
-        viewer.showModal();
-        vScroll.scrollTop = 0;
-        vScroll.focus({ preventScroll: true });
-      });
-    });
-    document.getElementById('viewer-close').addEventListener('click', () => viewer.close());
-    viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
-    viewer.addEventListener('close', () => { vImg.removeAttribute('src'); if (opener) opener.focus({ preventScroll: true }); });
-  }
-
   /* the client video: the poster links to YouTube; with scripting on, the play button swaps in the player */
   const play = document.getElementById('voice-play');
   play.addEventListener('click', (e) => {
