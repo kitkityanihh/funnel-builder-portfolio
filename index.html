@@ -501,45 +501,6 @@
             "position": 1,
             "item": {
               "@type": "CreativeWork",
-              "name": "Fitness app",
-              "genre": "Sales page",
-              "image": "https://kitkityanihh.github.io/funnel-builder-portfolio/assets/pages/fitness-app-full.webp",
-              "creator": {
-                "@id": "https://kitkityanihh.github.io/funnel-builder-portfolio/#keith"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "item": {
-              "@type": "CreativeWork",
-              "name": "PR agency founder",
-              "genre": "Brand site",
-              "image": "https://kitkityanihh.github.io/funnel-builder-portfolio/assets/pages/pr-founder-full.webp",
-              "creator": {
-                "@id": "https://kitkityanihh.github.io/funnel-builder-portfolio/#keith"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "item": {
-              "@type": "CreativeWork",
-              "name": "Real estate educator",
-              "genre": "Brand site",
-              "image": "https://kitkityanihh.github.io/funnel-builder-portfolio/assets/pages/real-estate-educator-full.webp",
-              "creator": {
-                "@id": "https://kitkityanihh.github.io/funnel-builder-portfolio/#keith"
-              }
-            }
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "item": {
-              "@type": "CreativeWork",
               "name": "Marketing masterclass",
               "genre": "Webinar funnel",
               "image": "https://kitkityanihh.github.io/funnel-builder-portfolio/assets/pages/masterclass-full.webp",
@@ -550,7 +511,7 @@
           },
           {
             "@type": "ListItem",
-            "position": 5,
+            "position": 2,
             "item": {
               "@type": "CreativeWork",
               "name": "Workout plans",
@@ -563,12 +524,51 @@
           },
           {
             "@type": "ListItem",
-            "position": 6,
+            "position": 3,
             "item": {
               "@type": "CreativeWork",
               "name": "Speaker and author",
               "genre": "Brand site",
               "image": "https://kitkityanihh.github.io/funnel-builder-portfolio/assets/pages/speaker-author-full.webp",
+              "creator": {
+                "@id": "https://kitkityanihh.github.io/funnel-builder-portfolio/#keith"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "Fitness app",
+              "genre": "Sales page",
+              "image": "https://kitkityanihh.github.io/funnel-builder-portfolio/assets/pages/fitness-app-full.webp",
+              "creator": {
+                "@id": "https://kitkityanihh.github.io/funnel-builder-portfolio/#keith"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "PR agency founder",
+              "genre": "Brand site",
+              "image": "https://kitkityanihh.github.io/funnel-builder-portfolio/assets/pages/pr-founder-full.webp",
+              "creator": {
+                "@id": "https://kitkityanihh.github.io/funnel-builder-portfolio/#keith"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "Real estate educator",
+              "genre": "Brand site",
+              "image": "https://kitkityanihh.github.io/funnel-builder-portfolio/assets/pages/real-estate-educator-full.webp",
               "creator": {
                 "@id": "https://kitkityanihh.github.io/funnel-builder-portfolio/#keith"
               }
@@ -1059,33 +1059,75 @@
       </div>
     </section>
 
+    <section class="ba" id="before-after" aria-labelledby="ba-title">
+      <div class="pages__head">
+        <h2 id="ba-title">Before and after</h2>
+        <p class="pages__hint">Drag the line to compare. The before pages are concept mockups, not the clients’ old sites.</p>
+      </div>
+      <ul class="ba__list">
+        <li class="ba__item">
+          <div class="ba__text">
+            <h3 class="ba__name">Fitness app</h3>
+            <p class="ba__note">A clear offer and one button, “Get the app”, replace a plain welcome message.</p>
+            <p class="ba__links">
+              <a class="pages__link ba__link" href="assets/before-after/fitness-app-before-full.webp" data-title="Fitness app, before">Full before page<span class="visually-hidden">: Fitness app</span></a>
+              <a class="pages__link ba__link" href="assets/pages/fitness-app-full.webp" data-title="Fitness app, after">Full after page<span class="visually-hidden">: Fitness app</span></a>
+            </p>
+          </div>
+          <div class="ba__slide">
+            <img class="ba__img" src="assets/before-after/fitness-app-after.webp" alt="Fitness app page after the redesign" width="1000" height="1250" loading="lazy" decoding="async" draggable="false">
+            <img class="ba__img ba__img--before" src="assets/before-after/fitness-app-before.webp" alt="Fitness app page before, a concept mockup" width="1000" height="1250" loading="lazy" decoding="async" draggable="false">
+            <span class="ba__tag" aria-hidden="true">Before</span>
+            <span class="ba__tag ba__tag--after" aria-hidden="true">After</span>
+            <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Fitness app: slide between before and after" hidden>
+            <span class="ba__line" aria-hidden="true"><svg class="ba__knob" viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="24"/><path d="M19 17l-7 7 7 7M29 17l7 7-7 7"/></svg></span>
+          </div>
+        </li>
+        <li class="ba__item">
+          <div class="ba__text">
+            <h3 class="ba__name">PR agency founder</h3>
+            <p class="ba__note">His name, face and press logos now come before the long bio.</p>
+            <p class="ba__links">
+              <a class="pages__link ba__link" href="assets/before-after/pr-founder-before-full.webp" data-title="PR agency founder, before">Full before page<span class="visually-hidden">: PR agency founder</span></a>
+              <a class="pages__link ba__link" href="assets/pages/pr-founder-full.webp" data-title="PR agency founder, after">Full after page<span class="visually-hidden">: PR agency founder</span></a>
+            </p>
+          </div>
+          <div class="ba__slide">
+            <img class="ba__img" src="assets/before-after/pr-founder-after.webp" alt="PR agency founder page after the redesign" width="1000" height="1250" loading="lazy" decoding="async" draggable="false">
+            <img class="ba__img ba__img--before" src="assets/before-after/pr-founder-before.webp" alt="PR agency founder page before, a concept mockup" width="1000" height="1250" loading="lazy" decoding="async" draggable="false">
+            <span class="ba__tag" aria-hidden="true">Before</span>
+            <span class="ba__tag ba__tag--after" aria-hidden="true">After</span>
+            <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="PR agency founder: slide between before and after" hidden>
+            <span class="ba__line" aria-hidden="true"><svg class="ba__knob" viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="24"/><path d="M19 17l-7 7 7 7M29 17l7 7-7 7"/></svg></span>
+          </div>
+        </li>
+        <li class="ba__item">
+          <div class="ba__text">
+            <h3 class="ba__name">Real estate educator</h3>
+            <p class="ba__note">One bold promise leads the page, with the book offer right under it.</p>
+            <p class="ba__links">
+              <a class="pages__link ba__link" href="assets/before-after/real-estate-educator-before-full.webp" data-title="Real estate educator, before">Full before page<span class="visually-hidden">: Real estate educator</span></a>
+              <a class="pages__link ba__link" href="assets/pages/real-estate-educator-full.webp" data-title="Real estate educator, after">Full after page<span class="visually-hidden">: Real estate educator</span></a>
+            </p>
+          </div>
+          <div class="ba__slide">
+            <img class="ba__img" src="assets/before-after/real-estate-educator-after.webp" alt="Real estate educator page after the redesign" width="1000" height="1250" loading="lazy" decoding="async" draggable="false">
+            <img class="ba__img ba__img--before" src="assets/before-after/real-estate-educator-before.webp" alt="Real estate educator page before, a concept mockup" width="1000" height="1250" loading="lazy" decoding="async" draggable="false">
+            <span class="ba__tag" aria-hidden="true">Before</span>
+            <span class="ba__tag ba__tag--after" aria-hidden="true">After</span>
+            <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Real estate educator: slide between before and after" hidden>
+            <span class="ba__line" aria-hidden="true"><svg class="ba__knob" viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="24"/><path d="M19 17l-7 7 7 7M29 17l7 7-7 7"/></svg></span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
     <section class="pages" id="pages" aria-labelledby="pages-title">
       <div class="pages__head">
         <h2 id="pages-title">12 pages, top to bottom</h2>
         <p class="pages__hint">Open one to read it all.</p>
       </div>
       <ol class="pages__list" id="pages-list">
-          <li class="pages__item">
-            <a class="pages__link" href="assets/pages/fitness-app-full.webp" data-title="Fitness app">
-              <span class="pages__win"><img src="assets/pages/fitness-app.webp" alt="" width="600" height="2845" loading="lazy" decoding="async"></span>
-              <span class="pages__title">Fitness app</span>
-              <span class="pages__tag">Sales page</span>
-            </a>
-          </li>
-          <li class="pages__item">
-            <a class="pages__link" href="assets/pages/pr-founder-full.webp" data-title="PR agency founder">
-              <span class="pages__win"><img src="assets/pages/pr-founder.webp" alt="" width="600" height="2203" loading="lazy" decoding="async"></span>
-              <span class="pages__title">PR agency founder</span>
-              <span class="pages__tag">Brand site</span>
-            </a>
-          </li>
-          <li class="pages__item">
-            <a class="pages__link" href="assets/pages/real-estate-educator-full.webp" data-title="Real estate educator">
-              <span class="pages__win"><img src="assets/pages/real-estate-educator.webp" alt="" width="600" height="2387" loading="lazy" decoding="async"></span>
-              <span class="pages__title">Real estate educator</span>
-              <span class="pages__tag">Brand site</span>
-            </a>
-          </li>
           <li class="pages__item">
             <a class="pages__link" href="assets/pages/masterclass-full.webp" data-title="Marketing masterclass">
               <span class="pages__win"><img src="assets/pages/masterclass.webp" alt="" width="600" height="5196" loading="lazy" decoding="async"></span>
@@ -1104,6 +1146,27 @@
             <a class="pages__link" href="assets/pages/speaker-author-full.webp" data-title="Speaker and author">
               <span class="pages__win"><img src="assets/pages/speaker-author.webp" alt="" width="600" height="1055" loading="lazy" decoding="async"></span>
               <span class="pages__title">Speaker and author</span>
+              <span class="pages__tag">Brand site</span>
+            </a>
+          </li>
+          <li class="pages__item">
+            <a class="pages__link" href="assets/pages/fitness-app-full.webp" data-title="Fitness app">
+              <span class="pages__win"><img src="assets/pages/fitness-app.webp" alt="" width="600" height="2845" loading="lazy" decoding="async"></span>
+              <span class="pages__title">Fitness app</span>
+              <span class="pages__tag">Sales page</span>
+            </a>
+          </li>
+          <li class="pages__item">
+            <a class="pages__link" href="assets/pages/pr-founder-full.webp" data-title="PR agency founder">
+              <span class="pages__win"><img src="assets/pages/pr-founder.webp" alt="" width="600" height="2203" loading="lazy" decoding="async"></span>
+              <span class="pages__title">PR agency founder</span>
+              <span class="pages__tag">Brand site</span>
+            </a>
+          </li>
+          <li class="pages__item">
+            <a class="pages__link" href="assets/pages/real-estate-educator-full.webp" data-title="Real estate educator">
+              <span class="pages__win"><img src="assets/pages/real-estate-educator.webp" alt="" width="600" height="2387" loading="lazy" decoding="async"></span>
+              <span class="pages__title">Real estate educator</span>
               <span class="pages__tag">Brand site</span>
             </a>
           </li>
@@ -1215,6 +1278,7 @@
 
   <script src="assets/keith-dots.js" defer></script>
   <script src="viewer.js" defer></script>
+  <script src="slider.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
